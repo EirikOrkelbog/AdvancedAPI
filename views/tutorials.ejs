@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  </head>
+  <body>
+      <h2 class="p-3">Tutorials</h2>
+      <form action="/tutorials" method="get" id="user-filter">
+        <input type="search" name="description" id="description" placeholder="Search by description:">
+        <div>
+          <label for="sort">Sort by field:</label>
+          <select name="sort" id="sort">
+            <option value="">Please select a value:</option>
+            <option value="title">Title</option>
+            <option value="description">Description</option>
+            <option value="published">Published</option>
+          </select>
+          <label for="acendingDecending">Acending/Decending</label>
+          <select name="title" id="acendingDecending">
+            <option value="asc">Acending</option>
+            <option value="desc">Decending</option>
+          </select>
+        </div>
+        <div>
+          <label for="pageNumber">Page Number:</label>
+          <input type="number" name="page" id="pageNumber">
+          <label for="pageSize">Page Size:</label>
+          <input type="number" name="size" id="pageSize">
+        </div>
+        <button type="submit">Submit</button>
+      </form>
+      <div class="list-group">
+        <% tutorials.forEach(function(tutorial) { %>
+          <div class="row px-3 py-1 w-100">
+            <div class="col py-1 bg-info">
+                <%=tutorial.title%>
+            </div>
+            <div class="col py-1 bg-info">
+                <%=tutorial.description%>
+            </div>
+            <div class="col py-1 bg-info">
+                <input type="checkbox" id="Published" name="Published"
+                <%= tutorial.published ?'checked':'unchecked'%> disabled >
+                <label for="Published">Published</label>
+            </div>
+        </div>
+        <% }); %>
+      </div>
+      <script type="module" src="/javascripts/pageFilter.js"></script>
+    </body>
+</html>
